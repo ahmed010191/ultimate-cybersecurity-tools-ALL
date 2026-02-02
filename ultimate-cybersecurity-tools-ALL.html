@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Ultimate Cybersecurity & Forensics — EVERYTHING INCLUDED</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+:root{--bg:#0b1020;--card:#151c36;--accent:#00e5ff;--text:#e9ecff;--muted:#9fb0ff}
+*{box-sizing:border-box;font-family:Segoe UI,Tahoma,sans-serif}
+body{margin:0;background:var(--bg);color:var(--text)}
+header{padding:40px;text-align:center;background:linear-gradient(135deg,#06162b,#020617)}
+h1{color:var(--accent)}
+p{color:var(--muted)}
+.controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+input,select,button{padding:10px;border-radius:8px;border:none}
+nav{position:sticky;top:0;background:#020617;padding:10px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;z-index:9}
+nav a{color:var(--accent);text-decoration:none;font-size:14px}
+section{padding:44px 7%}
+h2{color:var(--accent);border-left:4px solid var(--accent);padding-left:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+.card{background:var(--card);padding:18px;border-radius:12px;transition:.25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 0 22px rgba(0,229,255,.25)}
+.card h3{margin:0 0 6px 0}
+.meta{font-size:12px;color:#7fefff;margin-bottom:6px}
+ul{margin:6px 0 0 18px}
+code{display:block;background:#020617;padding:8px;border-radius:6px;color:#7fefff;margin-top:6px}
+.tag{display:inline-block;font-size:11px;background:#020617;padding:4px 7px;border-radius:4px;margin-right:5px;color:var(--accent)}
+footer{padding:28px;text-align:center;background:#020617;color:var(--muted)}
+</style>
+<script>
+function searchTools(){
+const q=document.getElementById('q').value.toLowerCase();
+document.querySelectorAll('.card').forEach(c=>{
+c.style.display=c.innerText.toLowerCase().includes(q)?'block':'none';
+});
+}
+function filterCat(){
+const v=document.getElementById('cat').value;
+document.querySelectorAll('section[data-cat]').forEach(s=>{
+s.style.display = (v==='all' || s.dataset.cat===v)?'block':'none';
+});
+}
+let ar=false;
+function toggleLang(){
+ar=!ar;
+document.querySelectorAll('[data-en]').forEach(el=>{
+el.innerText = ar?el.dataset.ar:el.dataset.en;
+});
+}
+</script>
+</head>
+<body>
+<header>
+<h1 data-en="Ultimate Cybersecurity & Forensics — EVERYTHING INCLUDED"
+    data-ar="الأمن السيبراني والأدلة الجنائية — كل شيء مضاف">
+Ultimate Cybersecurity & Forensics — EVERYTHING INCLUDED</h1>
+<p data-en="Offline, single-file, professional reference. Ethical use only."
+   data-ar="مرجع احترافي يعمل بدون إنترنت في ملف واحد. للاستخدام الأخلاقي فقط.">
+Offline, single-file, professional reference. Ethical use only.</p>
+<div class="controls">
+<input id="q" onkeyup="searchTools()" placeholder="Search tools, installs, commands…">
+<select id="cat" onchange="filterCat()">
+<option value="all">All Categories</option>
+<option value="pentest">Pentest</option>
+<option value="forensics">Forensics</option>
+<option value="ir">Incident Response</option>
+<option value="malware">Malware</option>
+<option value="crypto">Passwords & Crypto</option>
+<option value="recovery">Recovery & Utilities</option>
+</select>
+<button onclick="toggleLang()">EN / AR</button>
+</div>
+</header>
+
+<nav>
+<a href="#pentest">Pentest</a><a href="#forensics">Forensics</a><a href="#ir">IR</a>
+<a href="#malware">Malware</a><a href="#crypto">Passwords & Crypto</a><a href="#recovery">Recovery</a>
+</nav>
+
+<section id="pentest" data-cat="pentest">
+<h2>Penetration Testing & Vulnerability Assessment</h2>
+<div class="grid">
+<div class="card">
+<h3>Nmap</h3><div class="meta">Windows • Linux • macOS</div>
+<p><b>What:</b> Network discovery & port scanning.</p>
+<ul><li><b>Install:</b> Download installer or <code>apt install nmap</code></li>
+<li><b>Use:</b> Reconnaissance</li></ul>
+<code>nmap -sV -A 10.0.0.1</code>
+<p><b>Download:</b> nmap.org</p>
+</div>
+<div class="card">
+<h3>Netcat</h3><div class="meta">Linux • macOS • Windows</div>
+<p><b>What:</b> Read/write TCP/UDP.</p>
+<ul><li><b>Install:</b> <code>apt install netcat</code></li><li><b>Use:</b> Test services</li></ul>
+<code>nc -lvnp 4444</code>
+<p><b>Download:</b> nmap.org/ncat</p>
+</div>
+<div class="card">
+<h3>Masscan</h3><div class="meta">Linux</div>
+<p><b>What:</b> Ultra-fast port scanner.</p>
+<ul><li><b>Install:</b> Build from source</li><li><b>Use:</b> Large scopes</li></ul>
+<code>masscan 0.0.0.0/0 -p80 --rate 10000</code>
+<p><b>Download:</b> github.com/robertdavidgraham/masscan</p>
+</div>
+<div class="card"><h3>Nessus</h3><div class="meta">Windows • Linux</div><p><b>What:</b> Commercial vuln scanner.</p><p><b>Install:</b> Installer</p><p><b>Use:</b> CVEs & misconfigs</p><p><b>Download:</b> tenable.com</p></div>
+<div class="card"><h3>OpenVAS / Greenbone</h3><div class="meta">Linux</div><p><b>What:</b> Open-source vuln mgmt.</p><p><b>Install:</b> Packages</p><p><b>Download:</b> greenbone.net</p></div>
+<div class="card"><h3>QualysGuard</h3><div class="meta">Cloud</div><p><b>What:</b> Cloud scanning & compliance.</p><p><b>Use:</b> Enterprise</p></div>
+<div class="card"><h3>Burp Suite</h3><div class="meta">Windows • Linux • macOS</div><p><b>What:</b> Intercept HTTP/S.</p><p><b>Use:</b> Web testing</p><p><b>Download:</b> ports​wigger.net</p></div>
+<div class="card"><h3>OWASP ZAP</h3><div class="meta">Cross‑platform</div><p><b>What:</b> Automated web scanner.</p><p><b>Download:</b> zaproxy.org</p></div>
+<div class="card"><h3>Wfuzz / DirBuster</h3><div class="meta">Linux</div><p><b>What:</b> Fuzzing & enumeration.</p></div>
+<div class="card"><h3>Aircrack‑ng</h3><div class="meta">Linux</div><p><b>What:</b> Wi‑Fi auditing.</p></div>
+<div class="card"><h3>Kismet</h3><div class="meta">Linux</div><p><b>What:</b> Wireless detection.</p></div>
+<div class="card"><h3>BlueZ / Bluelog</h3><div class="meta">Linux</div><p><b>What:</b> Bluetooth scanning.</p></div>
+<div class="card"><h3>Hydra</h3><div class="meta">Linux</div><p><b>What:</b> Network brute‑force.</p><code>hydra -l admin -P pass.txt ssh://10.0.0.5</code></div>
+<div class="card"><h3>Hashcat</h3><div class="meta">Windows • Linux</div><p><b>What:</b> GPU password cracking.</p><code>hashcat -m 0 hash.txt wordlist.txt</code></div>
+<div class="card"><h3>John the Ripper</h3><div class="meta">Cross‑platform</div><p><b>What:</b> Password auditing.</p></div>
+</div>
+</section>
+
+<section id="forensics" data-cat="forensics">
+<h2>Digital Forensics</h2>
+<div class="grid">
+<div class="card"><h3>Autopsy</h3><div class="meta">Windows • Linux</div><p><b>What:</b> Disk image analysis.</p></div>
+<div class="card"><h3>The Sleuth Kit</h3><div class="meta">Linux</div><p><b>What:</b> CLI forensics.</p></div>
+<div class="card"><h3>EnCase</h3><div class="meta">Windows</div><p><b>What:</b> Enterprise forensics.</p></div>
+<div class="card"><h3>FTK</h3><div class="meta">Windows</div><p><b>What:</b> Evidence processing.</p></div>
+<div class="card"><h3>X‑Ways</h3><div class="meta">Windows</div><p><b>What:</b> Lightweight suite.</p></div>
+<div class="card"><h3>Volatility</h3><div class="meta">Cross‑platform</div><p><b>What:</b> Memory forensics.</p><code>volatility -f mem.raw pslist</code></div>
+<div class="card"><h3>Rekall</h3><div class="meta">Cross‑platform</div><p><b>What:</b> RAM analysis.</p></div>
+<div class="card"><h3>Cellebrite UFED</h3><div class="meta">Mobile</div><p><b>What:</b> Phone extraction.</p></div>
+<div class="card"><h3>MSAB XRY</h3><div class="meta">Mobile</div><p><b>What:</b> Mobile analysis.</p></div>
+<div class="card"><h3>Oxygen Forensic</h3><div class="meta">Mobile/Cloud</div><p><b>What:</b> Device & cloud forensics.</p></div>
+<div class="card"><h3>Wireshark</h3><div class="meta">Cross‑platform</div><p><b>What:</b> Packet capture.</p></div>
+<div class="card"><h3>tcpdump</h3><div class="meta">Linux</div><p><b>What:</b> CLI packet capture.</p></div>
+<div class="card"><h3>NetworkMiner</h3><div class="meta">Windows</div><p><b>What:</b> Network forensics.</p></div>
+</div>
+</section>
+
+<section id="ir" data-cat="ir">
+<h2>Incident Response & Monitoring</h2>
+<div class="grid">
+<div class="card"><h3>Splunk</h3><div class="meta">SIEM</div><p><b>What:</b> Log correlation.</p></div>
+<div class="card"><h3>ELK Stack</h3><div class="meta">Logging</div><p><b>What:</b> Centralized logs.</p></div>
+<div class="card"><h3>OSSEC / Wazuh</h3><div class="meta">HIDS</div><p><b>What:</b> Host IDS.</p></div>
+<div class="card"><h3>Suricata</h3><div class="meta">NIDS</div><p><b>What:</b> Network IDS.</p></div>
+<div class="card"><h3>Snort</h3><div class="meta">NIDS</div><p><b>What:</b> Signature IDS.</p></div>
+</div>
+</section>
+
+<section id="malware" data-cat="malware">
+<h2>Reverse Engineering & Malware Analysis</h2>
+<div class="grid">
+<div class="card"><h3>IDA Pro</h3><div class="meta">Windows • Linux</div><p><b>What:</b> Disassembler.</p></div>
+<div class="card"><h3>Ghidra</h3><div class="meta">Cross‑platform</div><p><b>What:</b> Open‑source RE.</p></div>
+<div class="card"><h3>Radare2 / Cutter</h3><div class="meta">Cross‑platform</div><p><b>What:</b> Binary analysis.</p></div>
+<div class="card"><h3>PEStudio / PEView</h3><div class="meta">Windows</div><p><b>What:</b> Static PE analysis.</p></div>
+<div class="card"><h3>Cuckoo Sandbox</h3><div class="meta">Linux</div><p><b>What:</b> Dynamic analysis.</p></div>
+</div>
+</section>
+
+<section id="crypto" data-cat="crypto">
+<h2>Passwords & Encryption</h2>
+<div class="grid">
+<div class="card"><h3>TrueCrypt</h3><div class="meta">Legacy</div><p><b>What:</b> Disk encryption.</p></div>
+<div class="card"><h3>VeraCrypt</h3><div class="meta">Windows • Linux • macOS</div><p><b>What:</b> Modern disk encryption.</p></div>
+<div class="card"><h3>KeePass / Bitwarden</h3><div class="meta">Passwords</div><p><b>What:</b> Password managers.</p></div>
+<div class="card"><h3>GPG / OpenSSL</h3><div class="meta">Crypto</div><p><b>What:</b> Encryption & TLS.</p></div>
+</div>
+</section>
+
+<section id="recovery" data-cat="recovery">
+<h2>File Recovery & Utilities</h2>
+<div class="grid">
+<div class="card"><h3>PhotoRec</h3><div class="meta">Recovery</div><p><b>What:</b> Recover deleted files.</p></div>
+<div class="card"><h3>TestDisk</h3><div class="meta">Recovery</div><p><b>What:</b> Partition repair.</p></div>
+<div class="card"><h3>Scalpel / Foremost</h3><div class="meta">Carving</div><p><b>What:</b> Data carving.</p></div>
+<div class="card"><h3>Sysinternals Suite</h3><div class="meta">Windows</div><p><b>What:</b> Diagnostics.</p></div>
+<div class="card"><h3>Autoruns</h3><div class="meta">Startup</div><p><b>What:</b> Startup analysis.</p></div>
+<div class="card"><h3>Process Hacker / Explorer</h3><div class="meta">Processes</div><p><b>What:</b> Process inspection.</p></div>
+</div>
+</section>
+
+<footer>© 2026 • ONE HTML FILE • Offline • Ethical Use Only</footer>
+</body>
+</html>
